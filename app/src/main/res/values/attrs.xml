@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v6: theme-driven backgrounds so the AMOLED variant can turn them
+         true black. Layouts use ?attr/gharpuzBg etc. instead of the static
+         @color/bg_dark / surface_dark / surface_card colours. -->
+    <attr name="gharpuzBg" format="color|reference" />
+    <attr name="gharpuzSurface" format="color|reference" />
+    <attr name="gharpuzCard" format="color|reference" />
+</resources>

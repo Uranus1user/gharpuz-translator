@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GharpuzTranslator" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorPrimaryVariant">@color/accent_dark</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="android:windowBackground">?attr/gharpuzBg</item>
+        <item name="colorSurface">?attr/gharpuzCard</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="android:fontFamily">@font/vazirmatn</item>
+        <item name="fontFamily">@font/vazirmatn</item>
+        <item name="android:statusBarColor">?attr/gharpuzBg</item>
+        <item name="android:navigationBarColor">?attr/gharpuzBg</item>
+        <item name="gharpuzBg">@color/bg_dark</item>
+        <item name="gharpuzSurface">@color/surface_dark</item>
+        <item name="gharpuzCard">@color/surface_card</item>
+    </style>
+
+    <!-- v6: one style per accent colour. ThemeHelper picks one of these
+         (or its .Amoled variant) in applyTheme() before onCreate, so the
+         accent really changes app-wide. -->
+    <style name="Theme.GharpuzTranslator.AccentPink" parent="Theme.GharpuzTranslator">
+        <item name="colorPrimary">#F74E8C</item>
+        <item name="colorPrimaryVariant">#C9336E</item>
+        <item name="colorSecondary">#F74E8C</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentPurple" parent="Theme.GharpuzTranslator">
+        <item name="colorPrimary">#7C5CFF</item>
+        <item name="colorPrimaryVariant">#5E3FD6</item>
+        <item name="colorSecondary">#7C5CFF</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentBlue" parent="Theme.GharpuzTranslator">
+        <item name="colorPrimary">#2196F3</item>
+        <item name="colorPrimaryVariant">#1565C0</item>
+        <item name="colorSecondary">#2196F3</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentTeal" parent="Theme.GharpuzTranslator">
+        <item name="colorPrimary">#009688</item>
+        <item name="colorPrimaryVariant">#00796B</item>
+        <item name="colorSecondary">#009688</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentGreen" parent="Theme.GharpuzTranslator">
+        <item name="colorPrimary">#4CAF50</item>
+        <item name="colorPrimaryVariant">#388E3C</item>
+        <item name="colorSecondary">#4CAF50</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentOrange" parent="Theme.GharpuzTranslator">
+        <item name="colorPrimary">#FF9800</item>
+        <item name="colorPrimaryVariant">#EF6C00</item>
+        <item name="colorSecondary">#FF9800</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentRed" parent="Theme.GharpuzTranslator">
+        <item name="colorPrimary">#F44336</item>
+        <item name="colorPrimaryVariant">#D32F2F</item>
+        <item name="colorSecondary">#F44336</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentBrown" parent="Theme.GharpuzTranslator">
+        <item name="colorPrimary">#795548</item>
+        <item name="colorPrimaryVariant">#5D4037</item>
+        <item name="colorSecondary">#795548</item>
+    </style>
+
+    <!-- v6 AMOLED: true-black backgrounds (dark mode only; ThemeHelper
+         only picks these when the dark theme is effectively active).
+         Cards stay a hair above black (#0D0D0D) so they remain visible. -->
+    <style name="Theme.GharpuzTranslator.AccentPink.Amoled" parent="Theme.GharpuzTranslator.AccentPink">
+        <item name="gharpuzBg">#000000</item>
+        <item name="gharpuzSurface">#000000</item>
+        <item name="gharpuzCard">#0D0D0D</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentPurple.Amoled" parent="Theme.GharpuzTranslator.AccentPurple">
+        <item name="gharpuzBg">#000000</item>
+        <item name="gharpuzSurface">#000000</item>
+        <item name="gharpuzCard">#0D0D0D</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentBlue.Amoled" parent="Theme.GharpuzTranslator.AccentBlue">
+        <item name="gharpuzBg">#000000</item>
+        <item name="gharpuzSurface">#000000</item>
+        <item name="gharpuzCard">#0D0D0D</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentTeal.Amoled" parent="Theme.GharpuzTranslator.AccentTeal">
+        <item name="gharpuzBg">#000000</item>
+        <item name="gharpuzSurface">#000000</item>
+        <item name="gharpuzCard">#0D0D0D</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentGreen.Amoled" parent="Theme.GharpuzTranslator.AccentGreen">
+        <item name="gharpuzBg">#000000</item>
+        <item name="gharpuzSurface">#000000</item>
+        <item name="gharpuzCard">#0D0D0D</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentOrange.Amoled" parent="Theme.GharpuzTranslator.AccentOrange">
+        <item name="gharpuzBg">#000000</item>
+        <item name="gharpuzSurface">#000000</item>
+        <item name="gharpuzCard">#0D0D0D</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentRed.Amoled" parent="Theme.GharpuzTranslator.AccentRed">
+        <item name="gharpuzBg">#000000</item>
+        <item name="gharpuzSurface">#000000</item>
+        <item name="gharpuzCard">#0D0D0D</item>
+    </style>
+    <style name="Theme.GharpuzTranslator.AccentBrown.Amoled" parent="Theme.GharpuzTranslator.AccentBrown">
+        <item name="gharpuzBg">#000000</item>
+        <item name="gharpuzSurface">#000000</item>
+        <item name="gharpuzCard">#0D0D0D</item>
+    </style>
+</resources>

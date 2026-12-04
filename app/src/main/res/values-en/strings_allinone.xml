@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v1.1 Feature 3: all-in-one section + Feature 4 on-screen texts -->
+    <string name="aio_title">All-in-one</string>
+    <string name="aio_subtitle">Pick a video, set everything up, and one button runs all stages automatically: get the text, translate, review, and build the output.</string>
+    <string name="aio_notif_channel">All-in-one</string>
+    <string name="aio_notif_title">All-in-one is working</string>
+
+    <string name="aio_video_title">Video</string>
+    <string name="aio_pick_video">Pick video</string>
+    <string name="aio_hint_video">Pick the video you want a translated subtitle for.</string>
+    <string name="aio_probing">Checking the video…</string>
+    <string name="aio_probe_failed">Could not read this video; pick another one.</string>
+    <string name="aio_streams_none">• No embedded subtitle track found</string>
+    <string name="aio_streams_title">Subtitle tracks inside the video:</string>
+    <string name="aio_stream_line">• %1$s</string>
+
+    <string name="aio_type_title">Where does the text come from?</string>
+    <string name="aio_type_hardsub">Hardsub (burned into the picture)</string>
+    <string name="aio_hint_type_hardsub">The subtitle text is read from the picture, translated, and patched over the original.</string>
+    <string name="aio_type_softsub">Embedded subtitle track</string>
+    <string name="aio_hint_type_softsub">The ready subtitle inside the video is extracted and translated.</string>
+    <string name="aio_type_speech">Video speech (speech recognition)</string>
+    <string name="aio_hint_type_speech">The video speech is turned into text, then translated; for videos without subtitles.</string>
+    <string name="aio_hint_no_text_streams">• This video has no text subtitle track, so this option is unavailable.</string>
+    <string name="aio_stream_label">Subtitle track</string>
+    <string name="aio_hint_stream">Pick the track the subtitle text is read from.</string>
+
+    <string name="aio_lang_title">Languages</string>
+    <string name="aio_src_label">Video text language</string>
+    <string name="aio_hint_src">The language of the subtitle or speech. “Auto” lets the app detect it.</string>
+    <string name="aio_tgt_label">Translation language</string>
+    <string name="aio_hint_tgt">The final subtitle is made in this language.</string>
+    <string name="aio_lang_auto">Auto</string>
+
+    <string name="aio_whisper_title">Speech recognition model</string>
+    <string name="aio_hint_whisper">A bigger model is more accurate but slower and takes more space.</string>
+
+    <string name="aio_engine_title">Translation engine</string>
+    <string name="aio_hint_engine">Pick how the subtitle text is translated.</string>
+
+    <string name="aio_output_title">Output</string>
+    <string name="aio_out_soft">Soft attach (switchable track)</string>
+    <string name="aio_hint_out_soft">The subtitle is added as a separate track; the picture is untouched.</string>
+    <string name="aio_out_burn">Burn into the picture</string>
+    <string name="aio_hint_out_burn">The subtitle is written onto the picture and cannot be switched off.</string>
+    <string name="aio_out_srt_only">Subtitle file only (SRT)</string>
+    <string name="aio_hint_out_srt_only">Only the SRT file is made; no new video is created.</string>
+    <string name="aio_hint_hardsub_output">• For hardsub, the output is always a patched video: the original text is covered and the translation is written over it.</string>
+    <string name="aio_container_label">Output video format</string>
+    <string name="aio_hint_container">MP4 plays on most players; MKV is more flexible for subtitle tracks.</string>
+    <string name="aio_container_mp4">MP4</string>
+    <string name="aio_container_mkv">MKV</string>
+
+    <string name="aio_review_title">Review before building</string>
+    <string name="aio_review_toggle">Let me review the subtitle before building</string>
+    <string name="aio_hint_review">The job pauses so you can check and fix the subtitle in the timeline editor, then it continues.</string>
+
+    <string name="aio_folder_title">Output folder</string>
+    <string name="aio_hint_folder">The finished video is saved in this folder.</string>
+
+    <string name="aio_start">Start</string>
+    <string name="aio_hint_start">One tap runs every stage automatically, one after another.</string>
+
+    <string name="aio_stage_probe">Checking the video</string>
+    <string name="aio_stage_get_text">Getting the text</string>
+    <string name="aio_stage_translate">Translating</string>
+    <string name="aio_stage_review">Review</string>
+    <string name="aio_stage_build">Building the output</string>
+    <string name="aio_waiting_review">Waiting for your review…</string>
+    <string name="aio_review_hint_timeline">The subtitle is ready. Check and fix it in the timeline editor, then tap Continue.</string>
+    <string name="aio_review_hint_onscreen">On-screen texts were found. Review them, delete wrong detections, then continue.</string>
+    <string name="aio_review_continue">Continue</string>
+    <string name="aio_review_reopen">Open review again</string>
+    <string name="aio_review_cancel_job">Cancel job</string>
+
+    <string name="aio_result_title">Result</string>
+    <string name="aio_result_size_format">Size: %1$s</string>
+    <string name="aio_open">Open</string>
+    <string name="aio_share">Share</string>
+
+    <string name="aio_err_no_video_stream">This file has no video track</string>
+    <string name="aio_err_stream_gone">The chosen subtitle track was not found in this video; pick the video again.</string>
+    <string name="aio_err_bitmap_sub">This subtitle track is picture-based and has no text; choose Hardsub or Video speech instead.</string>
+    <string name="aio_err_extract_failed">Could not extract the subtitle from the video</string>
+    <string name="aio_err_no_cues_extracted">No text could be read from this subtitle track</string>
+    <string name="aio_err_no_cues_ocr">No subtitle text was found on the picture; make sure the video really has burned-in subtitles.</string>
+    <string name="aio_err_ocr_failed">Could not read text from the picture</string>
+    <string name="aio_err_pick_src_lang">This subtitle track has no known language; pick the video text language manually.</string>
+    <string name="aio_err_translate_failed">Translation failed; check the translation model.</string>
+    <string name="aio_err_build_failed">Could not build the output video</string>
+    <string name="aio_err_native">The video engine could not run on this phone</string>
+    <string name="aio_err_pick_stream">Pick a text subtitle track first</string>
+    <string name="aio_err_save_failed">Could not save the subtitle file</string>
+    <string name="aio_err_open_failed">Could not open the file</string>
+
+    <!-- Feature 4: on-screen / hardsub texts -->
+    <string name="os_title">On-screen texts</string>
+    <string name="os_question">Also translate the video\'s on-screen / hardsub texts?</string>
+    <string name="os_scan_subtitle_zone">Subtitle zone only (bottom of the picture)</string>
+    <string name="os_hint_scan_subtitle_zone">Only the bottom of the picture is read; faster, with fewer mistakes.</string>
+    <string name="os_scan_full_frame">Full frame</string>
+    <string name="os_hint_scan_full_frame">The whole picture is read; titles and signs in the scene are caught too.</string>
+    <string name="os_hint">Texts burned into the picture are read, translated, and patched over the original. You review the list before building and can delete wrong detections.</string>
+    <string name="os_hint_srt_only">• With the “SRT only” output, texts are not patched; pick a video output to patch them.</string>
+    <string name="os_note_hardsub_path">• In the hardsub path, on-screen texts are read and patched from the start; no separate option is needed.</string>
+    <string name="os_stage_ocr">Reading on-screen texts…</string>
+    <string name="os_no_texts_found">No other text was found on the picture</string>
+    <string name="os_ocr_failed">Could not read the on-screen texts; continuing without patches.</string>
+
+    <string name="os_review_title">Review on-screen texts</string>
+    <string name="os_review_hint">Delete wrong detections (like watermarks) and fix the translated text if needed. The remaining texts are patched over the video.</string>
+    <string name="os_review_count_format">%1$d texts</string>
+    <string name="os_review_empty">No texts left; Save and continue goes on without patches.</string>
+    <string name="os_edit">Edit</string>
+    <string name="os_delete">Delete</string>
+    <string name="os_edit_title">Edit translated text</string>
+    <string name="os_save_continue">Save and continue</string>
+    <string name="os_err_save">Could not save</string>
+</resources>

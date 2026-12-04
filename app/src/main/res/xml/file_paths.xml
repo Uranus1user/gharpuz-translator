@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Finished subtitles kept inside the app (pipeline copies). -->
+    <files-path name="subtitles" path="subtitles/" />
+    <!-- Temporary subtitle copies for attach. -->
+    <cache-path name="attach" path="attach/" />
+    <!-- Camera captures for photo translation. -->
+    <cache-path name="camera" path="camera/" />
+    <!-- Translated photos prepared for sharing. -->
+    <cache-path name="shared" path="shared/" />
+    <!-- v1.0: editor exports (SRT copies / shared files). -->
+    <cache-path name="export" path="export/" />
+    <files-path name="textout" path="textout/" />
+    <!-- v1.0: videos exported on Android 9 and below. -->
+    <external-files-path name="ext_movies" path="Movies/" />
+    <external-files-path name="ext_downloads" path="Download/" />
+</paths>

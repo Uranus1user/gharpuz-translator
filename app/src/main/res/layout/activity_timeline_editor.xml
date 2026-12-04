@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.0: subtitle editor. Compact icon toolbar on top, video with a
+     style-accurate subtitle preview, transport row, timeline, a
+     scrollable row of labelled tool buttons (built in code) and the
+     selected cue's panel. Nothing is truncated: every row either fits
+     or scrolls. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/gharpuzBg"
+    android:orientation="vertical">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="4dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/Gz.IconButton"
+            android:contentDescription="@string/nav_back_desc"
+            android:src="@drawable/ic_back"
+            android:tooltipText="@string/nav_back_desc" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/ed_title"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtVideoName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="middle"
+                android:maxLines="1"
+                android:textColor="@color/text_hint"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnUndo"
+            style="@style/Gz.IconButton"
+            android:contentDescription="@string/tl_undo"
+            android:src="@drawable/ic_undo"
+            android:tooltipText="@string/tl_undo" />
+
+        <ImageButton
+            android:id="@+id/btnRedo"
+            style="@style/Gz.IconButton"
+            android:contentDescription="@string/ed_redo"
+            android:src="@drawable/ic_redo"
+            android:tooltipText="@string/ed_redo" />
+
+        <ImageButton
+            android:id="@+id/btnSave"
+            style="@style/Gz.IconButton"
+            android:contentDescription="@string/tl_save_srt"
+            android:src="@drawable/ic_save"
+            android:tooltipText="@string/tl_save_srt" />
+
+        <ImageButton
+            android:id="@+id/btnMore"
+            style="@style/Gz.IconButton"
+            android:contentDescription="@string/ed_more"
+            android:src="@drawable/ic_more"
+            android:tooltipText="@string/ed_more" />
+    </LinearLayout>
+
+    <!-- Video preview (height set in code from the saved ratio) -->
+    <FrameLayout
+        android:id="@+id/videoFrame"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="#FF000000">
+
+        <com.google.android.exoplayer2.ui.PlayerView
+            android:id="@+id/playerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:use_controller="false" />
+
+        <ImageView
+            android:id="@+id/imgFrame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/tl_frame_preview"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <com.example.gharpuztranslator.SubtitleOverlayView
+            android:id="@+id/overlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/txtFrameBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_badge"
+            android:paddingStart="8dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="2dp"
+            android:text="@string/tl_frame_preview"
+            android:textColor="#FFFFFFFF"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/emptyState"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/tl_no_video"
+                android:textColor="#FFDDDDDD"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEmptyOpenVideo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/tl_pick_video"
+                app:icon="@drawable/ic_video" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Drag to resize the video -->
+    <LinearLayout
+        android:id="@+id/dividerBar"
+        android:layout_width="match_parent"
+        android:layout_height="18dp"
+        android:contentDescription="@string/ed_divider_desc"
+        android:gravity="center">
+
+        <View
+            android:layout_width="44dp"
+            android:layout_height="4dp"
+            android:background="@drawable/bg_divider_grip" />
+    </LinearLayout>
+
+    <!-- Transport row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layoutDirection="ltr"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <TextView
+            android:id="@+id/txtTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFeatureSettings="tnum"
+            android:maxLines="2"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <ImageButton
+            android:id="@+id/btnPrevCue"
+            style="@style/Gz.IconButton"
+            android:contentDescription="@string/ed_prev_cue"
+            android:src="@drawable/ic_prev_cue"
+            android:tooltipText="@string/ed_prev_cue" />
+
+        <ImageButton
+            android:id="@+id/btnBack5"
+            style="@style/Gz.IconButton"
+            android:contentDescription="@string/tl_back5"
+            android:src="@drawable/ic_rewind"
+            android:tooltipText="@string/tl_back5" />
+
+        <ImageButton
+            android:id="@+id/btnPlayPause"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_circle_accent"
+            android:contentDescription="@string/tl_play"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_play"
+            android:tooltipText="@string/tl_play" />
+
+        <ImageButton
+            android:id="@+id/btnFwd5"
+            style="@style/Gz.IconButton"
+            android:contentDescription="@string/tl_fwd5"
+            android:src="@drawable/ic_forward"
+            android:tooltipText="@string/tl_fwd5" />
+
+        <ImageButton
+            android:id="@+id/btnNextCue"
+            style="@style/Gz.IconButton"
+            android:contentDescription="@string/ed_next_cue"
+            android:src="@drawable/ic_next_cue"
+            android:tooltipText="@string/ed_next_cue" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="0.15" />
+
+        <ImageButton
+            android:id="@+id/btnZoomOut"
+            style="@style/Gz.IconButton.Small"
+            android:contentDescription="@string/ed_zoom_out"
+            android:src="@drawable/ic_zoom_out"
+            android:tooltipText="@string/ed_zoom_out" />
+
+        <ImageButton
+            android:id="@+id/btnZoomIn"
+            style="@style/Gz.IconButton.Small"
+            android:contentDescription="@string/ed_zoom_in"
+            android:src="@drawable/ic_zoom_in"
+            android:tooltipText="@string/ed_zoom_in" />
+    </LinearLayout>
+
+    <com.example.gharpuztranslator.TimelineView
+        android:id="@+id/timelineView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" />
+
+    <!-- Tool buttons: icon + short label, horizontally scrollable -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/toolRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp" />
+    </HorizontalScrollView>
+
+    <!-- Selected cue -->
+    <ScrollView
+        android:id="@+id/editorScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/panelCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            app:cardBackgroundColor="?attr/gharpuzCard"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtCueInfo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/tl_cue_none"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtCueStats"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_hint"
+                        android:textSize="11sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStep"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="4dp"
+                        android:minWidth="0dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textSize="12sp"
+                        android:tooltipText="@string/ed_step_desc" />
+                </LinearLayout>
+
+                <!-- Start / end rows: [-] time [+] -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:layoutDirection="ltr"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="48dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tl_start_label"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <ImageButton
+                        android:id="@+id/btnStartMinus"
+                        style="@style/Gz.IconButton.Small"
+                        android:contentDescription="@string/ed_start_earlier"
+                        android:src="@drawable/ic_minus"
+                        android:tooltipText="@string/ed_start_earlier" />
+
+                    <EditText
+                        android:id="@+id/edtStart"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input"
+                        android:gravity="center"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <ImageButton
+                        android:id="@+id/btnStartPlus"
+                        style="@style/Gz.IconButton.Small"
+                        android:contentDescription="@string/ed_start_later"
+                        android:src="@drawable/ic_add"
+                        android:tooltipText="@string/ed_start_later" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:layoutDirection="ltr"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="48dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tl_end_label"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <ImageButton
+                        android:id="@+id/btnEndMinus"
+                        style="@style/Gz.IconButton.Small"
+                        android:contentDescription="@string/ed_end_earlier"
+                        android:src="@drawable/ic_minus"
+                        android:tooltipText="@string/ed_end_earlier" />
+
+                    <EditText
+                        android:id="@+id/edtEnd"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input"
+                        android:gravity="center"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <ImageButton
+                        android:id="@+id/btnEndPlus"
+                        style="@style/Gz.IconButton.Small"
+                        android:contentDescription="@string/ed_end_later"
+                        android:src="@drawable/ic_add"
+                        android:tooltipText="@string/ed_end_later" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/edtCueText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_input"
+                    android:gravity="top|start"
+                    android:hint="@string/tl_cue_text_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="2"
+                    android:padding="10dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_hint"
+                    android:textDirection="anyRtl"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </ScrollView>
+</LinearLayout>

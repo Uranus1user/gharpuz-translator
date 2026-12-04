@@ -1,0 +1,89 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.gharpuztranslator'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.example.gharpuztranslator"
+        // ML Kit translate 17.0.3 declares minSdk 21 in its AAR manifest;
+        // 26 matches the other Gharpuz apps and enables adaptive icons.
+        minSdk 26
+        targetSdk 33
+        versionCode 6
+        versionName "1.0"
+        // ML Kit bundles native libs for several ABIs; keep arm64-v8a (Galaxy A15).
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    // Google ML Kit on-device translation. Offline after a one-time
+    // language-model download. Persian ("fa") is a supported language.
+    implementation 'com.google.mlkit:translate:17.0.3'
+    // Prebuilt llama.cpp AAR (GGUF, arm64-v8a, minSdk 24, no NDK needed).
+    // core-ktx 1.13.1 (a runtime dep of the AAR) requires compileSdk 34,
+    // and the llama code does not use androidx at all, so exclude it.
+    implementation('dev.ffmpegkit-maintained:llama-android:0.1.1') {
+        exclude group: 'androidx.core', module: 'core-ktx'
+    }
+    // Prebuilt whisper.cpp AAR (speech recognition, arm64-v8a, minSdk 24,
+    // minCompileSdk 1, no NDK needed). Same publisher as llama-android.
+    // Deps: kotlin-stdlib 2.0.21 + kotlinx-coroutines 1.9.0 (already present).
+    implementation 'dev.ffmpegkit-maintained:whisper-android:1.0.0'
+    // FFmpegKit video package (v6, subtitle attach): plain Maven
+    // coordinate. CodeAssist does NOT run Gradle — it only parses
+    // `implementation` statements and resolves Maven coordinates
+    // (maintainer's own words, CodeAssist issue #121). That is why the
+    // local approaches failed one after another: Maven download failed
+    // once (v6.0, 24 MB), files('libs/x.aar') ignores AAR classes (v6.1),
+    // flatDir is ignored (v6.2/v6.3), files('libs/x.jar') + jniLibs is
+    // ignored too (v6.4). So: back to the Maven coordinate, PLUS a
+    // fallback copy of the same AAR + POM in the project's local-maven/
+    // repo (see root build.gradle). Verified 2026-11-24: AAR 24,248,063
+    // bytes, minSdk 24, LGPL, libass + subtitles filter + mov_text/subrip
+    // present, zero dependencies in its POM. libx264 is NOT in this LGPL
+    // package (GPL-only), so hard subs re-encode with native mpeg4.
+    implementation 'dev.ffmpegkit-maintained:ffmpeg-kit-video:6.0.3'
+    // REQUIRED runtime dependency of FFmpegKit: its classes reference
+    // com.arthenica.smartexception.java.Exceptions (AbstractSession,
+    // FFmpegKitConfig, NativeLoader, ...). The ffmpeg-kit POM lists zero
+    // dependencies, so CodeAssist does NOT pull this in automatically —
+    // without it the attach job dies at runtime with
+    // NoClassDefFoundError (found 2026-11-25 via the v6.8 log capture).
+    // NOTE: it must be smart-exception-JAVA (package
+    // com.arthenica.smartexception.java), NOT smart-exception-java9
+    // (package ...java9) — verified against the AAR's classes.jar.
+    implementation 'com.arthenica:smart-exception-java:0.2.1'
+    // v1.1: ML Kit on-device text recognition (bundled Latin model,
+    // works offline) — reads burned-in hardsub text for the hardsub
+    // cover mode and the on-screen-texts option.
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+    // v1.1: ExoPlayer 2.19.1 (last 2.x, compileSdk 33 friendly) for
+    // the timeline subtitle editor's video preview.
+    implementation 'com.google.android.exoplayer:exoplayer:2.19.1'
+    implementation 'com.google.android.exoplayer:exoplayer-ui:2.19.1'
+    // v1.2: ML Kit language identification (bundled model, offline)
+    // for the "Auto" source language in photo / text translation.
+    // API verified against the real AARs (language-id 17.0.6 +
+    // language-id-common 16.1.0): LanguageIdentification.getClient()
+    // -> LanguageIdentifier.identifyLanguage(String) -> Task<String>.
+    implementation 'com.google.mlkit:language-id:17.0.6'
+}

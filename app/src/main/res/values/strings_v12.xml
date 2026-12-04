@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v1.2: timeline editor toolbar + frame preview -->
+    <string name="tl_add_short">افزودن</string>
+    <string name="tl_split_short">دونیم</string>
+    <string name="tl_merge_short">ادغام</string>
+    <string name="tl_undo_short">واگرد</string>
+    <string name="tl_divider_desc">کشیدن برای تغییر اندازه ویدیو</string>
+    <string name="tl_frame_preview">پیش‌نمایش فریم</string>
+    <string name="tl_frame_preview_note">پخش این ویدیو ممکن نشد؛ پیش‌نمایش فریم فعال شد</string>
+    <string name="tl_delete_confirm_title">حذف زیرنویس؟</string>
+    <string name="tl_delete_confirm_msg">این زیرنویس حذف شود؟</string>
+    <string name="err_not_video">این فایل ویدیو نیست یا خوانده نمی‌شود</string>
+
+    <!-- v1.2: home cards -->
+    <string name="home_card_photo">ترجمه عکس</string>
+    <string name="home_card_photo_desc">متن عکس را بخوان و روی خودش ترجمه کن</string>
+    <string name="home_card_text">ترجمه متن</string>
+    <string name="home_card_text_desc">هر متنی را با گوگل یا مدل آماده ترجمه کن</string>
+
+    <!-- v1.2: photo translation -->
+    <string name="ph_title">ترجمه عکس</string>
+    <string name="ph_no_image">عکسی انتخاب نشده است؛ یک عکس انتخاب کنید یا عکس بگیرید</string>
+    <string name="ph_hint_zoom">• با دو انگشت بزرگ و کوچک کنید؛ بکشید تا جابه‌جا شود؛ دوبار بزنید تا اندازه برگردد</string>
+    <string name="ph_pick_image">انتخاب عکس</string>
+    <string name="ph_camera">دوربین</string>
+    <string name="ph_src_lang">زبان متن عکس</string>
+    <string name="ph_tgt_lang">زبان ترجمه</string>
+    <string name="ph_engine">روش ترجمه</string>
+    <string name="ph_open_models">باز کردن مدل‌ها</string>
+    <string name="ph_result_mode">نمایش نتیجه</string>
+    <string name="ph_mode_overlay">روی عکس</string>
+    <string name="ph_mode_list">فهرست</string>
+    <string name="ph_cover_opacity">پوشانندگی برچسب</string>
+    <string name="ph_box_color">رنگ برچسب</string>
+    <string name="ph_text_color">رنگ متن</string>
+    <string name="ph_hint_latin">• در این نسخه متن‌های لاتین (مثل انگلیسی) خوانده می‌شوند</string>
+    <string name="ph_translate">ترجمه کن</string>
+    <string name="ph_cancel">توقف</string>
+    <string name="ph_save_image">ذخیره عکس</string>
+    <string name="ph_share">اشتراک‌گذاری</string>
+    <string name="ph_copy_all">کپی همه</string>
+    <string name="ph_copied">کپی شد</string>
+    <string name="ph_status_loading">در حال خواندن عکس…</string>
+    <string name="ph_status_ocr">در حال خواندن متن عکس…</string>
+    <string name="ph_status_translating">در حال ترجمه…</string>
+    <string name="ph_status_cancelling">در حال توقف…</string>
+    <string name="ph_status_saving">در حال ذخیره…</string>
+    <string name="ph_done_blocks">%1$d متن خوانده و ترجمه شد</string>
+    <string name="ph_detected">زبان تشخیص‌داده‌شده: %1$s</string>
+    <string name="ph_err_no_text">متنی در این عکس پیدا نشد</string>
+    <string name="ph_err_detect">زبان متن تشخیص داده نشد؛ زبان را دستی انتخاب کنید</string>
+    <string name="ph_err_translate">ترجمه ناموفق بود</string>
+    <string name="ph_err_camera">دوربین در دسترس نیست</string>
+    <string name="ph_err_no_result">اول یک عکس را ترجمه کنید</string>
+    <string name="ph_err_save">ذخیره عکس ناموفق بود</string>
+    <string name="ph_saved">عکس در گالری ذخیره شد</string>
+
+    <!-- v1.2: text translation -->
+    <string name="tx_title">ترجمه متن</string>
+    <string name="tx_src_lang">زبان متن</string>
+    <string name="tx_tgt_lang">زبان ترجمه</string>
+    <string name="tx_swap">جابه‌جایی زبان‌ها</string>
+    <string name="tx_engine">روش ترجمه</string>
+    <string name="tx_input">متن</string>
+    <string name="tx_input_hint">متن را اینجا بنویسید یا بچسبانید</string>
+    <string name="tx_char_count">%1$d نویسه</string>
+    <string name="tx_paste">چسباندن</string>
+    <string name="tx_clear">پاک کردن</string>
+    <string name="tx_translate">ترجمه کن</string>
+    <string name="tx_output">ترجمه</string>
+    <string name="tx_copy">کپی</string>
+    <string name="tx_history">ترجمه‌های اخیر</string>
+    <string name="tx_clear_history">پاک کردن تاریخچه</string>
+    <string name="tx_history_empty">هنوز ترجمه‌ای انجام نشده است</string>
+    <string name="tx_hist_langs">%1$s ← %2$s</string>
+    <string name="tx_err_empty">اول متنی بنویسید</string>
+    <string name="tx_clipboard_empty">حافظه موقت خالی است</string>
+    <string name="tx_status_translating">در حال ترجمه…</string>
+    <string name="tx_same_lang">زبان مبدأ و مقصد یکی است</string>
+    <string name="ph_color_auto_bg">رنگ خود عکس (خودکار)</string>
+    <string name="ph_color_auto_text">هماهنگ با متن اصلی (خودکار)</string>
+    <string name="ph_hold_compare">برای دیدن عکس اصلی، روی عکس نگه دارید</string>
+</resources>

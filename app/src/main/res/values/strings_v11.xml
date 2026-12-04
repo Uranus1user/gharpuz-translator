@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v1.1 shared wiring strings (Home card, Pipeline/Attach tools) -->
+    <string name="v11_home_aio_title">همه‌کاره (یک‌جا)</string>
+    <string name="v11_home_aio_desc">ویدیو را بدهید؛ همهٔ مراحل خودکار انجام می‌شود</string>
+
+    <string name="v11_tools_title">ابزارهای بیشتر</string>
+    <string name="v11_tools_hint">برای ویدیوهایی که زیرنویس چسبیده (هاردساب) دارند، یا برای ویرایش دقیق زمان‌بندی زیرنویس.</string>
+    <string name="v11_btn_hardsub">ترجمهٔ زیرنویس چسبیدهٔ ویدیو</string>
+    <string name="v11_btn_timeline">ویرایشگر تایم‌لاین زیرنویس</string>
+
+    <string name="v11_os_question">متن‌ها و زیرنویس‌های هاردساب ویدیو هم ترجمه بشن؟</string>
+    <string name="v11_os_hint">متن‌های روی تصویر خوانده و ترجمه می‌شوند و در ویدیوی نهایی روی متن اصلی پوشانده می‌شوند. قبل از ساخت نهایی، فهرست متن‌ها را می‌بینید و می‌توانید موارد اشتباه (مثل واترمارک) را حذف کنید.</string>
+    <string name="v11_os_scan_zone">فقط ناحیهٔ زیرنویس</string>
+    <string name="v11_os_scan_full">کل قاب تصویر</string>
+    <string name="v11_os_scan_hint">«کل قاب» عنوان‌ها و نوشته‌های روی صحنه را هم می‌گیرد، ولی ممکن است متن‌های اضافی بیشتری پیدا کند.</string>
+    <string name="v11_os_prepared">متن‌های روی تصویر آماده‌اند و در ساخت نهایی پوشانده می‌شوند.</string>
+    <string name="v11_os_stage_probe">بررسی ویدیو…</string>
+    <string name="v11_os_stage_ocr">خواندن متن‌های روی تصویر…</string>
+    <string name="v11_os_stage_translate">ترجمهٔ متن‌های روی تصویر…</string>
+    <string name="v11_os_ready_format">%1$d متن روی تصویر پیدا و ترجمه شد</string>
+    <string name="v11_os_none_found">متنی روی تصویر پیدا نشد؛ ادامه بدون پوشش انجام می‌شود</string>
+    <string name="v11_os_cancelled">خواندن متن‌های روی تصویر متوقف شد</string>
+    <string name="v11_os_err_failed">خواندن متن‌های روی تصویر ناموفق بود</string>
+    <string name="v11_os_err_native">کتابخانهٔ پردازش ویدیو بارگذاری نشد</string>
+    <string name="v11_os_err_no_video_stream">این فایل جریان ویدیویی ندارد</string>
+    <string name="v11_os_err_translate">ترجمهٔ متن‌های روی تصویر ناموفق بود</string>
+    <string name="v11_os_notif_channel">متن‌های روی تصویر</string>
+    <string name="v11_os_notif_title">ترجمهٔ متن‌های روی تصویر</string>
+</resources>

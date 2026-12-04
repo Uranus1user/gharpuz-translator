@@ -1,0 +1,27 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.4.2'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        // Fallback local Maven repo (project folder local-maven/): holds
+        // the ffmpeg-kit-video 6.0.3 AAR + POM, so CodeAssist can resolve
+        // it without downloading 24 MB. CodeAssist only parses
+        // `implementation` statements and resolves Maven coordinates — it
+        // ignores files(), fileTree() and flatDir (proven by v6.1–v6.4),
+        // so the dependency below stays a plain Maven coordinate.
+        maven { url uri("$rootDir/local-maven") }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

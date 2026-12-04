@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v1.2: timeline editor toolbar + frame preview -->
+    <string name="tl_add_short">Add</string>
+    <string name="tl_split_short">Split</string>
+    <string name="tl_merge_short">Merge</string>
+    <string name="tl_undo_short">Undo</string>
+    <string name="tl_divider_desc">Drag to resize the video</string>
+    <string name="tl_frame_preview">Frame preview</string>
+    <string name="tl_frame_preview_note">This video cannot be played; frame preview is on</string>
+    <string name="tl_delete_confirm_title">Delete subtitle?</string>
+    <string name="tl_delete_confirm_msg">Delete this subtitle?</string>
+    <string name="err_not_video">This file is not a video or cannot be read</string>
+
+    <!-- v1.2: home cards -->
+    <string name="home_card_photo">Photo translation</string>
+    <string name="home_card_photo_desc">Read a photo\'s text and translate it in place</string>
+    <string name="home_card_text">Text translation</string>
+    <string name="home_card_text_desc">Translate any text with Google or a ready model</string>
+
+    <!-- v1.2: photo translation -->
+    <string name="ph_title">Photo translation</string>
+    <string name="ph_no_image">No photo selected; pick or take a photo</string>
+    <string name="ph_hint_zoom">• Pinch to zoom; drag to pan; double-tap to reset</string>
+    <string name="ph_pick_image">Pick photo</string>
+    <string name="ph_camera">Camera</string>
+    <string name="ph_src_lang">Photo text language</string>
+    <string name="ph_tgt_lang">Translation language</string>
+    <string name="ph_engine">Translation method</string>
+    <string name="ph_open_models">Open models</string>
+    <string name="ph_result_mode">Result display</string>
+    <string name="ph_mode_overlay">On photo</string>
+    <string name="ph_mode_list">List</string>
+    <string name="ph_cover_opacity">Label opacity</string>
+    <string name="ph_box_color">Label color</string>
+    <string name="ph_text_color">Text color</string>
+    <string name="ph_hint_latin">• This version reads Latin-script text (such as English)</string>
+    <string name="ph_translate">Translate</string>
+    <string name="ph_cancel">Stop</string>
+    <string name="ph_save_image">Save photo</string>
+    <string name="ph_share">Share</string>
+    <string name="ph_copy_all">Copy all</string>
+    <string name="ph_copied">Copied</string>
+    <string name="ph_status_loading">Loading photo…</string>
+    <string name="ph_status_ocr">Reading photo text…</string>
+    <string name="ph_status_translating">Translating…</string>
+    <string name="ph_status_cancelling">Stopping…</string>
+    <string name="ph_status_saving">Saving…</string>
+    <string name="ph_done_blocks">%1$d texts read and translated</string>
+    <string name="ph_detected">Detected language: %1$s</string>
+    <string name="ph_err_no_text">No text found in this photo</string>
+    <string name="ph_err_detect">Could not detect the language; pick it manually</string>
+    <string name="ph_err_translate">Translation failed</string>
+    <string name="ph_err_camera">Camera is not available</string>
+    <string name="ph_err_no_result">Translate a photo first</string>
+    <string name="ph_err_save">Saving the photo failed</string>
+    <string name="ph_saved">Photo saved to the gallery</string>
+
+    <!-- v1.2: text translation -->
+    <string name="tx_title">Text translation</string>
+    <string name="tx_src_lang">Text language</string>
+    <string name="tx_tgt_lang">Translation language</string>
+    <string name="tx_swap">Swap languages</string>
+    <string name="tx_engine">Translation method</string>
+    <string name="tx_input">Text</string>
+    <string name="tx_input_hint">Write or paste text here</string>
+    <string name="tx_char_count">%1$d characters</string>
+    <string name="tx_paste">Paste</string>
+    <string name="tx_clear">Clear</string>
+    <string name="tx_translate">Translate</string>
+    <string name="tx_output">Translation</string>
+    <string name="tx_copy">Copy</string>
+    <string name="tx_history">Recent translations</string>
+    <string name="tx_clear_history">Clear history</string>
+    <string name="tx_history_empty">No translations yet</string>
+    <string name="tx_hist_langs">%1$s → %2$s</string>
+    <string name="tx_err_empty">Write some text first</string>
+    <string name="tx_clipboard_empty">Clipboard is empty</string>
+    <string name="tx_status_translating">Translating…</string>
+    <string name="tx_same_lang">Source and target languages are the same</string>
+    <string name="ph_color_auto_bg">Match photo (auto)</string>
+    <string name="ph_color_auto_text">Match original text (auto)</string>
+    <string name="ph_hold_compare">Press and hold the photo to see the original</string>
+</resources>

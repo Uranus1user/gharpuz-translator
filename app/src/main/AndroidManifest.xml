@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:replace="android:versionName">
+
+    <!-- Downloading whisper models from Hugging Face. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Background video -> subtitle pipeline. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- v1.0: Android 14 requires the typed foreground-service permission
+         matching android:foregroundServiceType="dataSync" below. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Keeps long jobs (whisper / burn) running with the screen off. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Progress notifications on Android 13+. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Saving subtitles to public Downloads on Android 9 and below. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.GharpuzTranslator"
+        android:supportsRtl="true"
+        android:allowBackup="true">
+
+        <activity
+            android:name=".HomeActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TranslateActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <activity
+            android:name=".PipelineActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <activity
+            android:name=".ModelsActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <activity
+            android:name=".AttachActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <activity
+            android:name=".SubtitleEditorActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <!-- v1.1: first-run mode choice (shown once, before Home). -->
+        <activity
+            android:name=".FirstRunActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <!-- v1.1: tutorial (reachable from Home, Settings, first run). -->
+        <activity
+            android:name=".TutorialActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <!-- v1.1: hardsub translate & cover. -->
+        <activity
+            android:name=".HardsubActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <!-- v1.1: timeline subtitle editor (video-editor style). -->
+        <activity
+            android:name=".TimelineEditorActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:parentActivityName=".HomeActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <!-- v1.1: all-in-one video translation. -->
+        <activity
+            android:name=".AllInOneActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <!-- v1.1: review of detected on-screen texts. -->
+        <activity
+            android:name=".OnScreenReviewActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <!-- v1.2: photo translation. -->
+        <activity
+            android:name=".PhotoTranslateActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+
+        <!-- v1.2: free-text translation. -->
+        <activity
+            android:name=".TextTranslateActivity"
+            android:exported="true"
+            android:label="@string/tx_title"
+            android:parentActivityName=".HomeActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
+            <!-- v1.0: "Share → Gharpuz translate" for any selected text. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- Shares finished SRT files that live inside the app
+             (pipeline copies under filesDir/subtitles). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.example.gharpuztranslator.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <service
+            android:name=".PipelineService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".AttachService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".HardsubService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".AllInOneService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".OnScreenService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- v1.0: subtitle editor export (soft mux / hard burn). -->
+        <service
+            android:name=".EditorExportService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+    </application>
+
+</manifest>

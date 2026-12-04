@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v1.1: timeline subtitle editor (video-editor style). -->
+    <string name="tl_title">Timeline subtitle editor</string>
+    <string name="tl_no_video">No video selected yet; pick a video to start</string>
+    <string name="tl_pick_video">Pick video</string>
+    <string name="tl_pick_srt">Pick SRT file</string>
+    <string name="tl_save_srt">Save SRT</string>
+    <string name="tl_attach">Attach to video</string>
+    <string name="tl_add_at_playhead">Add at playhead</string>
+    <string name="tl_delete">Delete</string>
+    <string name="tl_duplicate">Duplicate</string>
+    <string name="tl_split">Split</string>
+    <string name="tl_merge_next">Merge with next</string>
+    <string name="tl_undo">Undo</string>
+    <string name="tl_cue_info_format">Cue %1$d of %2$d</string>
+    <string name="tl_cue_none">No cue selected</string>
+    <string name="tl_cue_text_hint">Type the subtitle text here</string>
+    <string name="tl_start_label">Start</string>
+    <string name="tl_end_label">End</string>
+    <string name="tl_apply_times">Apply times</string>
+    <string name="tl_nudge_start">Move start (seconds)</string>
+    <string name="tl_nudge_end">Move end (seconds)</string>
+    <string name="tl_err_bad_time">Enter a valid time, like 00:12.500</string>
+    <string name="tl_err_overlap">This time overlaps the neighbouring cue</string>
+    <string name="tl_err_no_space">There is no free space for a new cue here</string>
+    <string name="tl_err_playback">Could not play the video</string>
+    <string name="tl_err_no_cue_selected">Select a cue first</string>
+    <string name="tl_err_split">To split, the playhead must be inside the cue</string>
+    <string name="tl_err_no_next">There is no next cue to merge with</string>
+    <string name="tl_err_save_failed">Could not save the file</string>
+    <string name="tl_saved">Subtitle file saved</string>
+    <string name="tl_srt_imported">%1$d cues loaded</string>
+    <string name="tl_hint_timeline">• Drag cues to move them; drag edges to retime; double-tap empty space to add; delete with ✕ or long-press; drag the bar under the video to resize it</string>
+    <string name="tl_play">Play</string>
+    <string name="tl_pause">Pause</string>
+    <string name="tl_back5">Back 5 seconds</string>
+    <string name="tl_fwd5">Forward 5 seconds</string>
+</resources>

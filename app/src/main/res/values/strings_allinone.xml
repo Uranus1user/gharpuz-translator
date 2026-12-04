@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v1.1 Feature 3: all-in-one section + Feature 4 on-screen texts -->
+    <string name="aio_title">همه‌کاره</string>
+    <string name="aio_subtitle">ویدیو را انتخاب کنید، تنظیمات را بچینید و با یک دکمه همه مراحل خودکار انجام می‌شود: گرفتن متن، ترجمه، بررسی و ساخت خروجی.</string>
+    <string name="aio_notif_channel">همه‌کاره</string>
+    <string name="aio_notif_title">همه‌کاره در حال کار است</string>
+
+    <string name="aio_video_title">ویدیو</string>
+    <string name="aio_pick_video">انتخاب ویدیو</string>
+    <string name="aio_hint_video">ویدیویی را انتخاب کنید که می‌خواهید برایش زیرنویس ترجمه‌شده ساخته شود.</string>
+    <string name="aio_probing">در حال بررسی ویدیو…</string>
+    <string name="aio_probe_failed">خواندن اطلاعات ویدیو ممکن نشد؛ یک ویدیوی دیگر انتخاب کنید.</string>
+    <string name="aio_streams_none">• ترک زیرنویس داخلی پیدا نشد</string>
+    <string name="aio_streams_title">ترک‌های زیرنویس داخل ویدیو:</string>
+    <string name="aio_stream_line">• %1$s</string>
+
+    <string name="aio_type_title">متن ویدیو از کجا بیاید؟</string>
+    <string name="aio_type_hardsub">زیرنویس هاردساب (چسبیده به تصویر)</string>
+    <string name="aio_hint_type_hardsub">متن زیرنویس از روی تصویر خوانده می‌شود، ترجمه می‌شود و روی متن قبلی پوشانده می‌شود.</string>
+    <string name="aio_type_softsub">ترک زیرنویس داخلی ویدیو</string>
+    <string name="aio_hint_type_softsub">زیرنویس آماده داخل خود ویدیو استخراج و ترجمه می‌شود.</string>
+    <string name="aio_type_speech">صدای ویدیو (تشخیص گفتار)</string>
+    <string name="aio_hint_type_speech">صدای ویدیو به متن تبدیل و بعد ترجمه می‌شود؛ برای ویدیوهای بدون زیرنویس.</string>
+    <string name="aio_hint_no_text_streams">• این ویدیو ترک زیرنویس متنی ندارد، پس این گزینه در دسترس نیست.</string>
+    <string name="aio_stream_label">ترک زیرنویس</string>
+    <string name="aio_hint_stream">ترکی را انتخاب کنید که متن زیرنویس از آن خوانده شود.</string>
+
+    <string name="aio_lang_title">زبان‌ها</string>
+    <string name="aio_src_label">زبان متن ویدیو</string>
+    <string name="aio_hint_src">زبان زیرنویس یا صدای ویدیو. «خودکار» یعنی برنامه خودش تشخیص دهد.</string>
+    <string name="aio_tgt_label">زبان ترجمه</string>
+    <string name="aio_hint_tgt">زیرنویس نهایی به این زبان ساخته می‌شود.</string>
+    <string name="aio_lang_auto">خودکار</string>
+
+    <string name="aio_whisper_title">مدل تشخیص گفتار</string>
+    <string name="aio_hint_whisper">مدل بزرگ‌تر دقیق‌تر است ولی کندتر کار می‌کند و جای بیشتری می‌گیرد.</string>
+
+    <string name="aio_engine_title">موتور ترجمه</string>
+    <string name="aio_hint_engine">روش ترجمه متن زیرنویس را انتخاب کنید.</string>
+
+    <string name="aio_output_title">خروجی</string>
+    <string name="aio_out_soft">چسباندن نرم (ترک قابل روشن/خاموش)</string>
+    <string name="aio_hint_out_soft">زیرنویس به‌صورت ترک جدا به ویدیو اضافه می‌شود و تصویر ویدیو دست نمی‌خورد.</string>
+    <string name="aio_out_burn">سوزاندن روی تصویر</string>
+    <string name="aio_hint_out_burn">زیرنویس روی خود تصویر نوشته می‌شود و دیگر قابل خاموش کردن نیست.</string>
+    <string name="aio_out_srt_only">فقط فایل زیرنویس (SRT)</string>
+    <string name="aio_hint_out_srt_only">فقط فایل SRT ساخته می‌شود و ویدیوی جدیدی ساخته نمی‌شود.</string>
+    <string name="aio_hint_hardsub_output">• برای هاردساب، خروجی همیشه ویدیوی پوشانده‌شده است: متن قبلی پوشانده و ترجمه رویش نوشته می‌شود.</string>
+    <string name="aio_container_label">قالب ویدیوی خروجی</string>
+    <string name="aio_hint_container">MP4 روی بیشتر پخش‌کننده‌ها باز می‌شود؛ MKV برای ترک‌های زیرنویس انعطاف بیشتری دارد.</string>
+    <string name="aio_container_mp4">MP4</string>
+    <string name="aio_container_mkv">MKV</string>
+
+    <string name="aio_review_title">بررسی قبل از ساخت</string>
+    <string name="aio_review_toggle">قبل از ساخت خروجی، زیرنویس را بررسی کنم</string>
+    <string name="aio_hint_review">کار در وسط متوقف می‌شود تا زیرنویس را در ویرایشگر زمانی ببینید و اصلاح کنید، بعد ادامه می‌دهد.</string>
+
+    <string name="aio_folder_title">پوشه خروجی</string>
+    <string name="aio_hint_folder">ویدیوی ساخته‌شده در این پوشه ذخیره می‌شود.</string>
+
+    <string name="aio_start">شروع</string>
+    <string name="aio_hint_start">با زدن شروع، همه مراحل پشت سر هم و خودکار انجام می‌شود.</string>
+
+    <string name="aio_stage_probe">بررسی ویدیو</string>
+    <string name="aio_stage_get_text">گرفتن متن</string>
+    <string name="aio_stage_translate">ترجمه</string>
+    <string name="aio_stage_review">بررسی</string>
+    <string name="aio_stage_build">ساخت خروجی</string>
+    <string name="aio_waiting_review">منتظر بررسی شما…</string>
+    <string name="aio_review_hint_timeline">زیرنویس آماده است. آن را در ویرایشگر زمانی بررسی و اصلاح کنید، بعد «ادامه» را بزنید.</string>
+    <string name="aio_review_hint_onscreen">متن‌های روی ویدیو پیدا شدند. آن‌ها را بررسی کنید؛ تشخیص‌های اشتباه را حذف کنید، بعد ادامه دهید.</string>
+    <string name="aio_review_continue">ادامه</string>
+    <string name="aio_review_reopen">باز کردن دوباره بررسی</string>
+    <string name="aio_review_cancel_job">لغو کار</string>
+
+    <string name="aio_result_title">نتیجه</string>
+    <string name="aio_result_size_format">حجم: %1$s</string>
+    <string name="aio_open">باز کردن</string>
+    <string name="aio_share">اشتراک‌گذاری</string>
+
+    <string name="aio_err_no_video_stream">این فایل ترک ویدیو ندارد</string>
+    <string name="aio_err_stream_gone">ترک زیرنویس انتخاب‌شده در این ویدیو پیدا نشد؛ ویدیو را دوباره انتخاب کنید.</string>
+    <string name="aio_err_bitmap_sub">این ترک زیرنویس تصویری است و متن ندارد؛ به‌جای آن «هاردساب» یا «صدای ویدیو» را انتخاب کنید.</string>
+    <string name="aio_err_extract_failed">استخراج زیرنویس از ویدیو ممکن نشد</string>
+    <string name="aio_err_no_cues_extracted">از این ترک زیرنویس متنی خوانده نشد</string>
+    <string name="aio_err_no_cues_ocr">هیچ متن زیرنویسی روی تصویر پیدا نشد؛ مطمئن شوید ویدیو واقعاً زیرنویس هاردساب دارد.</string>
+    <string name="aio_err_ocr_failed">خواندن متن از روی تصویر ممکن نشد</string>
+    <string name="aio_err_pick_src_lang">زبان این ترک زیرنویس مشخص نیست؛ زبان متن ویدیو را دستی انتخاب کنید.</string>
+    <string name="aio_err_translate_failed">ترجمه ممکن نشد؛ مدل ترجمه را بررسی کنید.</string>
+    <string name="aio_err_build_failed">ساخت ویدیوی خروجی ممکن نشد</string>
+    <string name="aio_err_native">موتور ویدیو روی این گوشی اجرا نشد</string>
+    <string name="aio_err_pick_stream">اول یک ترک زیرنویس متنی انتخاب کنید</string>
+    <string name="aio_err_save_failed">ذخیره فایل زیرنویس ممکن نشد</string>
+    <string name="aio_err_open_failed">باز کردن فایل ممکن نشد</string>
+
+    <!-- Feature 4: on-screen / hardsub texts -->
+    <string name="os_title">متن‌های روی ویدیو</string>
+    <string name="os_question">متن‌ها و زیرنویس‌های هاردساب ویدیو هم ترجمه بشن؟</string>
+    <string name="os_scan_subtitle_zone">فقط ناحیه زیرنویس (پایین تصویر)</string>
+    <string name="os_hint_scan_subtitle_zone">فقط پایین تصویر خوانده می‌شود؛ سریع‌تر است و اشتباه کمتری دارد.</string>
+    <string name="os_scan_full_frame">کل تصویر</string>
+    <string name="os_hint_scan_full_frame">همه جای تصویر خوانده می‌شود؛ عنوان‌ها و نوشته‌های روی صحنه را هم می‌گیرد.</string>
+    <string name="os_hint">متن‌های چسبیده به تصویر خوانده و ترجمه می‌شوند و روی متن قبلی پوشانده می‌شوند. قبل از ساخت، فهرستشان را بررسی می‌کنید و می‌توانید تشخیص‌های اشتباه را حذف کنید.</string>
+    <string name="os_hint_srt_only">• با خروجی «فقط SRT» پوشاندن متن‌ها انجام نمی‌شود؛ برای پوشاندن، یک خروجی ویدیویی انتخاب کنید.</string>
+    <string name="os_note_hardsub_path">• در روش هاردساب، متن‌های روی تصویر از اول خوانده و پوشانده می‌شوند؛ گزینه جدا لازم نیست.</string>
+    <string name="os_stage_ocr">خواندن متن‌های روی ویدیو…</string>
+    <string name="os_no_texts_found">متن دیگری روی تصویر پیدا نشد</string>
+    <string name="os_ocr_failed">خواندن متن‌های روی ویدیو ممکن نشد؛ کار بدون پوشاندن ادامه پیدا می‌کند.</string>
+
+    <string name="os_review_title">بررسی متن‌های روی ویدیو</string>
+    <string name="os_review_hint">تشخیص‌های اشتباه (مثل واترمارک) را حذف کنید و اگر لازم است متن ترجمه را اصلاح کنید. متن‌های باقی‌مانده روی ویدیو پوشانده می‌شوند.</string>
+    <string name="os_review_count_format">%1$d متن</string>
+    <string name="os_review_empty">متنی باقی نمانده است؛ با «ذخیره و ادامه» کار بدون پوشاندن ادامه پیدا می‌کند.</string>
+    <string name="os_edit">ویرایش</string>
+    <string name="os_delete">حذف</string>
+    <string name="os_edit_title">ویرایش متن ترجمه</string>
+    <string name="os_save_continue">ذخیره و ادامه</string>
+    <string name="os_err_save">ذخیره ممکن نشد</string>
+</resources>

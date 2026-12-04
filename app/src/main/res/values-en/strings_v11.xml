@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v1.1 shared wiring strings (Home card, Pipeline/Attach tools) -->
+    <string name="v11_home_aio_title">All-in-one</string>
+    <string name="v11_home_aio_desc">Give it a video; every step runs automatically</string>
+
+    <string name="v11_tools_title">More tools</string>
+    <string name="v11_tools_hint">For videos with burned-in subtitles (hardsubs), or for precise subtitle timing edits.</string>
+    <string name="v11_btn_hardsub">Translate burned-in subtitles</string>
+    <string name="v11_btn_timeline">Timeline subtitle editor</string>
+
+    <string name="v11_os_question">Also translate the video\'s on-screen / hardsub texts?</string>
+    <string name="v11_os_hint">On-screen texts are read and translated, then covered over the originals in the final video. Before the final build you see the list and can remove wrong detections (like watermarks).</string>
+    <string name="v11_os_scan_zone">Subtitle zone only</string>
+    <string name="v11_os_scan_full">Full frame</string>
+    <string name="v11_os_scan_hint">“Full frame” also catches titles and signs, but may find more extra texts.</string>
+    <string name="v11_os_prepared">On-screen texts are ready and will be covered in the final build.</string>
+    <string name="v11_os_stage_probe">Checking the video…</string>
+    <string name="v11_os_stage_ocr">Reading on-screen texts…</string>
+    <string name="v11_os_stage_translate">Translating on-screen texts…</string>
+    <string name="v11_os_ready_format">%1$d on-screen texts found and translated</string>
+    <string name="v11_os_none_found">No on-screen text found; continuing without patches</string>
+    <string name="v11_os_cancelled">On-screen text reading stopped</string>
+    <string name="v11_os_err_failed">Reading on-screen texts failed</string>
+    <string name="v11_os_err_native">The video processing library failed to load</string>
+    <string name="v11_os_err_no_video_stream">This file has no video stream</string>
+    <string name="v11_os_err_translate">Translating on-screen texts failed</string>
+    <string name="v11_os_notif_channel">On-screen texts</string>
+    <string name="v11_os_notif_title">Translating on-screen texts</string>
+</resources>

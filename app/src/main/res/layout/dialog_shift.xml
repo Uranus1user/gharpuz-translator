@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        style="@style/Gz.Hint"
+        android:text="@string/ed_shift_hint" />
+
+    <EditText
+        android:id="@+id/edtShift"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_input"
+        android:gravity="center"
+        android:hint="@string/ed_shift_example"
+        android:importantForAutofill="no"
+        android:inputType="numberSigned|numberDecimal"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:textDirection="ltr"
+        android:textSize="16sp" />
+
+    <RadioGroup
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp">
+
+        <RadioButton
+            android:id="@+id/rbShiftAll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ed_shift_all" />
+
+        <RadioButton
+            android:id="@+id/rbShiftFromSelected"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ed_shift_from_none" />
+    </RadioGroup>
+</LinearLayout>

@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.0: Settings regrouped into clear categories (each collapsible,
+     state remembered); choices are dropdowns instead of rows of
+     buttons; the Telegram channel card has an animated watermelon. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/gharpuzBg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_circle_accent"
+                android:contentDescription="@string/nav_back_desc"
+                android:padding="10dp"
+                android:src="@drawable/ic_back" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="@string/nav_settings"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/gharpuzCard"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/hdrGeneral"
+                    style="@style/Gz.SectionTitle"
+                    android:minHeight="32dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/set_cat_general" />
+
+                <LinearLayout
+                    android:id="@+id/bodyGeneral"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Gz.Label"
+                        android:text="@string/set_user_mode" />
+
+                    <Spinner
+                        android:id="@+id/spUserMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_user_mode" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switchShowHints"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:minHeight="44dp"
+                        android:text="@string/set_show_hints"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/set_show_hints_hint" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenTutorial"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/set_tutorial"
+                        app:icon="@drawable/ic_help" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnResetHiddenMsgs"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/set_reset_msgs"
+                        app:icon="@drawable/ic_undo" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_reset_msgs" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/gharpuzCard"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/hdrTranslation"
+                    style="@style/Gz.SectionTitle"
+                    android:minHeight="32dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/set_cat_translation" />
+
+                <LinearLayout
+                    android:id="@+id/bodyTranslation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Gz.Label"
+                        android:text="@string/set_def_engine" />
+
+                    <Spinner
+                        android:id="@+id/spDefEngine"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_def_engine" />
+
+                    <TextView
+                        style="@style/Gz.Label"
+                        android:text="@string/set_def_source_lang" />
+
+                    <Spinner
+                        android:id="@+id/spSetDefSrc"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input" />
+
+                    <TextView
+                        style="@style/Gz.Label"
+                        android:text="@string/set_def_target_lang" />
+
+                    <Spinner
+                        android:id="@+id/spSetDefTgt"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_def_dir" />
+
+                    <TextView
+                        style="@style/Gz.Label"
+                        android:text="@string/gguf_style_title" />
+
+                    <Spinner
+                        android:id="@+id/spGgufStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input" />
+
+                    <TextView
+                        android:id="@+id/tvGgufStyleDesc"
+                        style="@style/Gz.Hint"
+                        android:text="@string/desc_gguf_style_standard" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/gharpuzCard"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/hdrAppearance"
+                    style="@style/Gz.SectionTitle"
+                    android:minHeight="32dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/set_section_appearance" />
+
+                <LinearLayout
+                    android:id="@+id/bodyAppearance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Gz.Label"
+                        android:text="@string/set_theme" />
+
+                    <Spinner
+                        android:id="@+id/spTheme"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_theme" />
+
+                    <TextView
+                        style="@style/Gz.Label"
+                        android:text="@string/set_accent" />
+
+                    <Spinner
+                        android:id="@+id/spAccent"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_accent" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switchAmoled"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:minHeight="44dp"
+                        android:text="@string/set_amoled"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_amoled" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/gharpuzCard"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/hdrJobs"
+                    style="@style/Gz.SectionTitle"
+                    android:minHeight="32dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/set_cat_jobs" />
+
+                <LinearLayout
+                    android:id="@+id/bodyJobs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switchPipeNotifs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:minHeight="44dp"
+                        android:text="@string/set_pipe_notifs"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_pipe_notifs" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switchKeepScreen"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:minHeight="44dp"
+                        android:text="@string/set_keep_screen"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_keep_screen" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenAttach"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/set_attach_from_settings"
+                        app:icon="@drawable/ic_video" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_attach_from_settings" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/gharpuzCard"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/hdrStorage"
+                    style="@style/Gz.SectionTitle"
+                    android:minHeight="32dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/set_section_storage" />
+
+                <LinearLayout
+                    android:id="@+id/bodyStorage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvStorageSize"
+                        style="@style/Gz.Label"
+                        android:textColor="@color/text_primary" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDeleteAllModels"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/btn_delete_all_models"
+                        app:icon="@drawable/ic_delete" />
+
+                    <TextView
+                        style="@style/Gz.Hint"
+                        android:tag="hint"
+                        android:text="@string/hint_storage" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/gharpuzCard"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/hdrAbout"
+                    style="@style/Gz.SectionTitle"
+                    android:minHeight="32dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/set_section_about" />
+
+                <LinearLayout
+                    android:id="@+id/bodyAbout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardTelegram"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:clickable="true"
+                        android:contentDescription="@string/settings_telegram_title"
+                        android:focusable="true"
+                        app:cardBackgroundColor="?attr/gharpuzSurface"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="?attr/colorPrimary"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="10dp">
+
+                            <com.example.gharpuztranslator.MelonView
+                                android:id="@+id/melonView"
+                                android:layout_width="76dp"
+                                android:layout_height="76dp" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/settings_telegram_title"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="@string/settings_telegram_hint"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:background="@drawable/bg_badge"
+                                    android:paddingStart="10dp"
+                                    android:paddingTop="3dp"
+                                    android:paddingEnd="10dp"
+                                    android:paddingBottom="3dp"
+                                    android:text="@string/settings_telegram_join"
+                                    android:textColor="#FFFFFFFF"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:id="@+id/tvAboutVersion"
+                        style="@style/Gz.Label"
+                        android:gravity="center"
+                        android:layout_marginTop="12dp" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

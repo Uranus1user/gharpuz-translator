@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v1.1: timeline subtitle editor (video-editor style). -->
+    <string name="tl_title">ویرایشگر زمانی زیرنویس</string>
+    <string name="tl_no_video">ویدیویی انتخاب نشده است؛ برای شروع یک ویدیو انتخاب کنید</string>
+    <string name="tl_pick_video">انتخاب ویدیو</string>
+    <string name="tl_pick_srt">انتخاب فایل SRT</string>
+    <string name="tl_save_srt">ذخیره SRT</string>
+    <string name="tl_attach">چسباندن به ویدیو</string>
+    <string name="tl_add_at_playhead">افزودن در جای پخش</string>
+    <string name="tl_delete">حذف</string>
+    <string name="tl_duplicate">کپی</string>
+    <string name="tl_split">دونیم کردن</string>
+    <string name="tl_merge_next">ادغام با بعدی</string>
+    <string name="tl_undo">برگرداندن</string>
+    <string name="tl_cue_info_format">زیرنویس %1$d از %2$d</string>
+    <string name="tl_cue_none">زیرنویسی انتخاب نشده است</string>
+    <string name="tl_cue_text_hint">متن زیرنویس را اینجا بنویسید</string>
+    <string name="tl_start_label">شروع</string>
+    <string name="tl_end_label">پایان</string>
+    <string name="tl_apply_times">اعمال زمان‌ها</string>
+    <string name="tl_nudge_start">جابه‌جایی شروع (ثانیه)</string>
+    <string name="tl_nudge_end">جابه‌جایی پایان (ثانیه)</string>
+    <string name="tl_err_bad_time">زمان را درست وارد کنید؛ مثل 00:12.500</string>
+    <string name="tl_err_overlap">این زمان با زیرنویس کناری تداخل دارد</string>
+    <string name="tl_err_no_space">اینجا جای خالی برای زیرنویس تازه نیست</string>
+    <string name="tl_err_playback">پخش ویدیو ممکن نشد</string>
+    <string name="tl_err_no_cue_selected">اول یک زیرنویس را انتخاب کنید</string>
+    <string name="tl_err_split">برای دونیم کردن، جای پخش باید داخل زیرنویس باشد</string>
+    <string name="tl_err_no_next">زیرنویس بعدی‌ای برای ادغام نیست</string>
+    <string name="tl_err_save_failed">ذخیره فایل ناموفق بود</string>
+    <string name="tl_saved">فایل زیرنویس ذخیره شد</string>
+    <string name="tl_srt_imported">%1$d زیرنویس خوانده شد</string>
+    <string name="tl_hint_timeline">• زیرنویس‌ها را بکشید؛ لبه‌ها را برای زمان بکشید؛ روی جای خالی دوبار بزنید تا بسازید؛ با ✕ یا نگه‌داشتن حذف کنید؛ خط بین ویدیو و ویرایش را بکشید تا اندازه ویدیو عوض شود</string>
+    <string name="tl_play">پخش</string>
+    <string name="tl_pause">توقف</string>
+    <string name="tl_back5">۵ ثانیه عقب</string>
+    <string name="tl_fwd5">۵ ثانیه جلو</string>
+</resources>
