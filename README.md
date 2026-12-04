@@ -9,7 +9,7 @@
 
 > 📢 **اخبار، نسخه‌های جدید و پشتیبانی در کانال تلگرام: [t.me/Gharpu_z](https://t.me/Gharpu_z)**
 
-درود به تمام فارسی زبانان. برنامه مترجم قارپوز کاملا به هوش مصنوعی نوشته شده، اینجانب هیچ تجربه یا مهارتی در کدنویسی ندارم و این قرار بود برای استفاده شخصی باشه. اما تصمیم گرفتم سورس اونو با شما هم به اشتراک بذارم تا بلکه مفید باشه.
+درود به تمام فارسی زبانان و ایرانیان♥ برنامه مترجم قارپوز کاملا با هوش مصنوعی نوشته شده، اینجانب هیچ تجربه یا مهارتی در کدنویسی ندارم و این قرار بود برای استفاده شخصی باشه. اما تصمیم گرفتم سورس اونو با شما هم به اشتراک بذارم تا بلکه مفید باشه.
 
 ## قابلیت‌ها
 
@@ -74,7 +74,7 @@
 
 # 🍉 Gharpuz Translator
 
-Hello to all Persian speakers. Gharpuz Translator was written entirely by AI; I have no coding experience, and it was meant for personal use. I decided to share the source in the hope that it helps someone.
+Hello to all Persian speakers and Iranians ♥ Gharpuz Translator was written entirely by AI; I have no coding experience, and it was meant for personal use. I decided to share the source in the hope that it helps someone.
 
 **Features (fully offline, on-device):** Whisper speech-to-subtitle · ML Kit and GGUF (llama.cpp) translation · all-in-one pipeline · SRT/VTT/ASS timeline editor with undo/redo and custom fonts · soft-sub and hard-sub export with proper Persian/RTL rendering · hardsub OCR and replacement · long-text translation · photo translation with colour-matched in-place text · on-screen translation · Persian and English UI.
 
