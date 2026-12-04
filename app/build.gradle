@@ -3,6 +3,12 @@ plugins {
 }
 
 android {
+    packagingOptions {
+        // ffmpeg-kit and llama-android both ship libc++_shared.so
+        pickFirst 'lib/arm64-v8a/libc++_shared.so'
+        pickFirst '**/libc++_shared.so'
+    }
+
     namespace 'com.example.gharpuztranslator'
     compileSdk 33
 
