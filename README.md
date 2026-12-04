@@ -2,6 +2,13 @@
 
 # 🍉 قارپوز مترجم (Gharpuz Translator)
 
+<p align="center">
+  <a href="https://t.me/Gharpu_z"><img src="https://img.shields.io/badge/%D8%B9%D8%B6%D9%88%DB%8C%D8%AA%20%D8%AF%D8%B1%20%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85-@Gharpu__z-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram @Gharpu_z"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+</p>
+
+> 📢 **اخبار، نسخه‌های جدید و پشتیبانی در کانال تلگرام: [t.me/Gharpu_z](https://t.me/Gharpu_z)**
+
 درود به تمام فارسی زبانان. برنامه مترجم قارپوز کاملا به هوش مصنوعی نوشته شده، اینجانب هیچ تجربه یا مهارتی در کدنویسی ندارم و این قرار بود برای استفاده شخصی باشه. اما تصمیم گرفتم سورس اونو با شما هم به اشتراک بذارم تا بلکه مفید باشه.
 
 ## قابلیت‌ها
@@ -59,7 +66,7 @@
 کتابخانه‌ها و فونت‌ها مجوز خودشان را دارند و متن کامل همه در پوشه [licenses](licenses) آمده است: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ## ارتباط
-کانال تلگرام: https://t.me/Gharpu_z
+### 📢 [کانال تلگرام قارپوز: @Gharpu_z](https://t.me/Gharpu_z)
 
 </div>
 
@@ -75,4 +82,4 @@ Hello to all Persian speakers. Gharpuz Translator was written entirely by AI; I 
 
 **License:** Apache License 2.0, free to use, modify and redistribute **with attribution**; keep `LICENSE` and `NOTICE`. Third-party licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [licenses](licenses) folder.
 
-**Telegram:** https://t.me/Gharpu_z
+### 📢 Telegram channel: [@Gharpu_z](https://t.me/Gharpu_z)
