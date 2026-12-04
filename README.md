@@ -2,25 +2,61 @@
 
 # 🍉 قارپوز مترجم (Gharpuz Translator)
 
-ساخت و ترجمه زیرنویس **کاملاً آفلاین** روی گوشی اندروید با هوش مصنوعی محلی.
+درود به تمام فارسی زبانان. برنامه مترجم قارپوز کاملا به هوش مصنوعی نوشته شده، اینجانب هیچ تجربه یا مهارتی در کدنویسی ندارم و این قرار بود برای استفاده شخصی باشه. اما تصمیم گرفتم سورس اونو با شما هم به اشتراک بذارم تا بلکه مفید باشه.
 
-## امکانات
-- ساخت زیرنویس از صدای ویدیو با Whisper (آفلاین)
-- ترجمه زیرنویس با ML Kit یا مدل‌های GGUF (llama.cpp)
-- ویرایشگر زیرنویس حرفه‌ای با تایم‌لاین
-- چسباندن زیرنویس به ویدیو: سافت‌ساب و هاردساب، با فونت و رنگ دلخواه
-- خواندن و پوشاندن زیرنویس‌های چسبیده (OCR)
-- ترجمه متن (حتی خیلی طولانی) و ترجمه عکس
+## قابلیت‌ها
+
+همه‌چیز **روی خود گوشی و بدون اینترنت** انجام می‌شود (فقط برای دانلود اولیه مدل‌ها اینترنت لازم است).
+
+### 🎙️ ساخت زیرنویس از صدا
+- تبدیل گفتار ویدیو یا فایل صوتی به زیرنویس با مدل‌های Whisper
+- تشخیص خودکار زبان گفتار
+- خروجی SRT با زمان‌بندی دقیق
+
+### 🌐 ترجمه زیرنویس
+- ترجمه با Google ML Kit (سریع و سبک)
+- ترجمه با مدل‌های هوش مصنوعی GGUF (llama.cpp) برای ترجمه روان‌تر و طبیعی‌تر
+- حالت «همه‌کاره»: ساخت زیرنویس، ترجمه و چسباندن به ویدیو در یک مرحله
+
+### ✏️ ویرایشگر زیرنویس
+- باز کردن فایل‌های SRT، VTT و ASS
+- تایم‌لاین با پخش هم‌زمان ویدیو
+- ویرایش متن و زمان، Undo و Redo
+- استایل دلخواه و استفاده از فونت‌های وارد‌شده توسط خودتان
+
+### 🎬 چسباندن زیرنویس به ویدیو
+- سافت‌ساب (زیرنویس قابل خاموش/روشن)
+- هاردساب (زیرنویس چسبیده روی تصویر) با فونت، رنگ و اندازه دلخواه
+- پشتیبانی درست از متن فارسی و راست‌به‌چپ
+- ذخیره خروجی در پوشه Movies/GharpuzTranslator
+
+### 🔍 زیرنویس‌های چسبیده (OCR)
+- خواندن زیرنویس هاردساب از روی تصویر ویدیو
+- ترجمه و پوشاندن زیرنویس قبلی با زیرنویس جدید
+
+### 📝 ترجمه متن و عکس
+- ترجمه متن، حتی متن‌های خیلی طولانی
+- ترجمه عکس: متن عکس خوانده می‌شود و ترجمه با رنگ پس‌زمینه و رنگ نوشته هماهنگ با خود عکس جایگزین می‌شود
+- نگه داشتن انگشت روی عکس برای دیدن متن اصلی
+
+### ⚙️ سایر
+- ترجمه روی صفحه (روی برنامه‌های دیگر)
+- تاریخچه کارها
+- مدیریت و دانلود مدل‌ها از داخل برنامه
+- رابط کاربری فارسی و انگلیسی
 
 ## نصب
-فایل APK را از بخش [Releases](../../releases) دانلود کنید. (اندروید ۸ به بالا، arm64)
+فایل APK را از بخش [Releases](../../releases) دانلود کنید.
+- اندروید ۸ به بالا
+- فقط گوشی‌های ۶۴ بیتی (arm64-v8a)
 
 ## ساخت از سورس
-پروژه با اپ CodeAssist روی گوشی ساخته شده است؛ با Android Studio هم باز می‌شود.
+پروژه با اپ CodeAssist روی گوشی ساخته شده و با Android Studio هم باز می‌شود. با هر تغییر، GitHub Actions خودش APK را می‌سازد.
 
 ## مجوز
 این پروژه تحت **Apache License 2.0** منتشر شده است. استفاده، تغییر و بازنشر برای همه آزاد است، **به شرط ذکر منبع** و نگه داشتن فایل‌های `LICENSE` و `NOTICE`.
-کتابخانه‌ها و فونت‌های استفاده‌شده مجوز خودشان را دارند: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+
+کتابخانه‌ها و فونت‌ها مجوز خودشان را دارند و متن کامل همه در پوشه [licenses](licenses) آمده است: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ## ارتباط
 کانال تلگرام: https://t.me/Gharpu_z
@@ -31,12 +67,12 @@
 
 # 🍉 Gharpuz Translator
 
-Fully **offline** subtitle generation and translation for Android, powered by on-device AI.
+Hello to all Persian speakers. Gharpuz Translator was written entirely by AI; I have no coding experience, and it was meant for personal use. I decided to share the source in the hope that it helps someone.
 
-**Features:** Whisper speech-to-subtitle · ML Kit / GGUF (llama.cpp) translation · timeline subtitle editor · soft-sub and hard-sub export with custom fonts and colors · hardsub OCR · long-text and photo translation.
+**Features (fully offline, on-device):** Whisper speech-to-subtitle · ML Kit and GGUF (llama.cpp) translation · all-in-one pipeline · SRT/VTT/ASS timeline editor with undo/redo and custom fonts · soft-sub and hard-sub export with proper Persian/RTL rendering · hardsub OCR and replacement · long-text translation · photo translation with colour-matched in-place text · on-screen translation · Persian and English UI.
 
-**Install:** download the APK from [Releases](../../releases) (Android 8+, arm64).
+**Install:** APK in [Releases](../../releases) (Android 8+, arm64-v8a only).
 
-**License:** Apache License 2.0 — free to use, modify and redistribute **with attribution**; keep `LICENSE` and `NOTICE`. Third-party licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+**License:** Apache License 2.0, free to use, modify and redistribute **with attribution**; keep `LICENSE` and `NOTICE`. Third-party licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [licenses](licenses) folder.
 
 **Telegram:** https://t.me/Gharpu_z
